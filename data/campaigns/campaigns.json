@@ -1,0 +1,108 @@
+{
+  "updated": "2026-12-18",
+  "note": "Şarj işletmecilerinin indirim kampanyaları. Yalnız işletmecinin, ortak firmanın (banka, sigorta, operatör) resmi sayfasında doğrulananlar eklenir. 'until' geçince uygulama göstermez; 'weekday' (1 Pzt … 7 Paz) ve 'monthday' (-1 = ayın son günü) yalnız o gün geçerli olanlar içindir. Uygulama güncellemesi gerekmez.",
+  "items": [
+    {
+      "id": "vakifbank-sarj-aralik-2026",
+      "operator": "VakıfBank",
+      "title": "Kredi kartıyla %20 ekstre indirimi",
+      "detail": "Trugo, ZES, CTG Elektrik, En Yakıt, MyCharge ve Voltrun istasyonlarında harcamanın %20'si, ayda en fazla 300 TL. Katılım VakıfBank Mobil › Kartınla Kazan › Hemen Katıl. 5.000 TL ve üzeri, temassız mobil ve yurt dışı işlemler hariç.",
+      "who": "VakıfBank bireysel kredi kartı sahipleri (Recycle Card ve ticari kartlar hariç)",
+      "until": "2026-12-31",
+      "source": "VakıfBank kampanya sayfası",
+      "url": "https://www.vakifkart.com.tr/kampanyalar/elektrikli-sarj-istasyonlarindan-harcamalariniza-20-indirim-41255"
+    },
+    {
+      "id": "qnb-parapuan-aralik-2026",
+      "operator": "QNB",
+      "title": "Şarj harcamasına 500 TL'ye varan ParaPuan",
+      "detail": "Elektrikli araç şarj istasyonlarındaki 750 TL ve üzeri her harcamaya 50 TL ParaPuan, toplam en fazla 500 TL. Katılım: QNB Mobil › Kampanyalar ya da SARJ yazıp 2273'e SMS. Aynı gün aynı iş yerinde yalnız ilk işlem sayılır. ParaPuan 31 Ocak 2027'ye kadar kullanılmalı.",
+      "who": "QNB bireysel kredi kartı sahipleri (Miles&Smiles ve ticari kartlar hariç)",
+      "until": "2026-12-31",
+      "source": "QNB kampanya sayfası",
+      "url": "https://www.qnbcard.com.tr/kampanyalar/elektrikli-arac-sarj-istasyonlarinda-500-tlye-varan-parapuan-kazanin-43761"
+    },
+    {
+      "id": "zes-vodafone-red-2026",
+      "operator": "ZES",
+      "title": "Vodafone Red'lilere %15 indirim",
+      "detail": "Vodafone Happy uygulamasından alınan kodla ZES'in halka açık AC, DC ve HPC soketlerinde %15 indirim.",
+      "who": "Vodafone Red (Red Premium, Red Elite) müşterileri",
+      "until": null,
+      "source": "Vodafone kampanya sayfası",
+      "url": "https://www.vodafone.com.tr/kampanyalar/zes-indirim-firsati"
+    },
+    {
+      "id": "zes-tav-2026",
+      "operator": "ZES",
+      "title": "TAV Passport üyelerine %15 indirim",
+      "detail": "TAV Passport'un ilettiği kod ZES uygulamasında Profil › Kampanyalar'a girilir; ayda bir şarjda %15 indirim. Solarşarj istasyonları ve kurumsal hesaplar hariç.",
+      "who": "TAV Passport üyeleri (bireysel ZES hesabı)",
+      "until": "2026-12-31",
+      "source": "ZES kampanya sayfası",
+      "url": "https://zes.net/tr/kampanyalar/tavkampanyasi"
+    },
+    {
+      "id": "esarj-allianz-2026",
+      "operator": "Eşarj",
+      "title": "Allianz kaskolulara %10 Eşarj Puan",
+      "detail": "Tek seferde 400 TL ve üzeri her şarjın %10'u Eşarj Puan olarak geri yüklenir. Kod her ay Allianz'dan yeniden alınır; dönem boyunca en fazla 500 Eşarj Puan. Yalnız Eşarj istasyonlarında.",
+      "who": "Allianz elektrikli araç kasko poliçesi sahipleri",
+      "until": "2026-12-31",
+      "source": "Allianz Türkiye kampanya sayfası",
+      "url": "https://www.allianz.com.tr/tr_TR/faaliyetlerimiz/kampanyalar/elektrikli-arac-sarj-kampanyasi.html"
+    },
+    {
+      "id": "otopriz-ay-sonu",
+      "operator": "Otopriz",
+      "title": "Ayın son günü DC şarjda %30 indirim",
+      "detail": "Her ayın son günü (00:00–23:59) Otopriz DC hızlı şarj cihazlarında %30 indirim; tüm kullanıcılara otomatik. AC cihazlar hariç.",
+      "who": "Tüm Otopriz kullanıcıları",
+      "until": null,
+      "monthday": -1,
+      "source": "Otopriz kampanya sayfası",
+      "url": "https://otopriz.com.tr/kampanyalar/otopriz-gunu-kampanyasi/kampanya-detaylari"
+    },
+    {
+      "id": "wat-sali",
+      "operator": "WAT Mobilite",
+      "title": "Salı günleri %10 indirim",
+      "detail": "\"Salı Mode ON\": kampanya dönemindeki salı günleri tüm AC ve DC tarifelerde %10 indirim. Yalnız uygulamaya kayıtlı bireysel kullanıcılar ve kredi kartıyla ödenen şarjlar; kurumsal/filo hesapları ve roaming istasyonları hariç.",
+      "who": "WAT Mobilite kullanıcıları",
+      "until": "2026-12-29",
+      "weekday": 2,
+      "source": "WAT Mobilite kampanyalar sayfası",
+      "url": "https://www.watmobilite.com/kampanyalar/watla-avantaji-katla-sali-mode-on"
+    },
+    {
+      "id": "wat-ford",
+      "operator": "WAT Mobilite",
+      "title": "Ford sahiplerine %4 indirim",
+      "detail": "Ford elektrikli araç kullanıcılarına AC ve DC tarifelerin tamamında %4 indirim. Roaming istasyonları, filo ve kurumsal müşteriler hariç.",
+      "who": "Ford elektrikli araç sahipleri",
+      "until": "2026-12-31",
+      "source": "WAT Mobilite kampanyalar sayfası",
+      "url": "https://www.watmobilite.com/kampanyalar/ford-kullanicilarina-ozel-4-indirim"
+    },
+    {
+      "id": "voltrun-sigortam-net",
+      "operator": "Voltrun",
+      "title": "Sigortam.net'ten poliçe alanlara 6 ay %10",
+      "detail": "Sigortam.net'ten kasko, trafik, yeşil kart ya da İMM poliçesi alanlara verilen tek kullanımlık kod, Voltrun uygulamasında İndirimlerim & Kuponlarım'a girilir; 180 gün boyunca Voltrun'un AC ve DC şarjlarında %10 indirim. Poliçe alımı ve kod tanımlama 31 Aralık 2026'ya kadar.",
+      "who": "Sigortam.net'ten poliçe alanlar",
+      "until": "2026-12-31",
+      "source": "Sigortam.net kampanya sayfası",
+      "url": "https://www.sigortam.net/voltrundan-sigortam-net-musterilerine-indirim"
+    },
+    {
+      "id": "tesla-pasaport-2026",
+      "operator": "Tesla",
+      "title": "2026 Ücretsiz Supercharge Yarışması",
+      "detail": "Tesla uygulamasında 2026 Pasaport bölümünü 1 Ocak 2027'den önce en az bir kez açanlar katılır; öne çıkan dokuz kullanıcı araç sahipliği boyunca ücretsiz Supercharge kazanır.",
+      "who": "Tesla sahipleri",
+      "until": "2026-12-31",
+      "source": "Tesla Türkiye destek sayfası",
+      "url": "https://www.tesla.com/tr_tr/support/tesla-app/charging-badges/contest"
+    }
+  ]
+}
