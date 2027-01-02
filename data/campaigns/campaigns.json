@@ -1,56 +1,136 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2027-01-02",
   "note": "Şarj işletmecilerinin indirim kampanyaları. Yalnız işletmecinin, ortak firmanın (banka, sigorta, operatör) resmi sayfasında doğrulananlar eklenir. 'until' geçince uygulama göstermez; 'weekday' (1 Pzt … 7 Paz) ve 'monthday' (-1 = ayın son günü) yalnız o gün geçerli olanlar içindir. Uygulama güncellemesi gerekmez.",
   "items": [
     {
-      "id": "vakifbank-sarj-aralik-2026",
-      "operator": "VakıfBank",
-      "title": "Kredi kartıyla %20 ekstre indirimi",
-      "detail": "Trugo, ZES, CTG Elektrik, En Yakıt, MyCharge ve Voltrun istasyonlarında harcamanın %20'si, ayda en fazla 300 TL. Katılım VakıfBank Mobil › Kartınla Kazan › Hemen Katıl. 5.000 TL ve üzeri, temassız mobil ve yurt dışı işlemler hariç.",
-      "who": "VakıfBank bireysel kredi kartı sahipleri (Recycle Card ve ticari kartlar hariç)",
-      "until": "2026-12-31",
+      "id": "ovolt-ovolt27",
+      "operator": "Ovolt",
+      "title": "Her şarja 50 TL Voltpuan",
+      "detail": "Ovolt uygulamasında tek seferde 400 TL ve üzeri her şarja 50 TL değerinde Voltpuan. Şarjdan önce Kupon ve İndirimler'e ovolt27 kodu girilip kupon seçilmeli.",
+      "who": "Ovolt uygulaması üyeleri",
+      "until": "2027-01-03",
+      "source": "Ovolt duyurular sayfası",
+      "url": "https://ovolt.com.tr/duyurular"
+    },
+    {
+      "id": "isbank-troy-ocak-2027",
+      "operator": "İş Bankası",
+      "title": "Şarj ödemesine %20, 500 TL'ye varan MaxiPuan",
+      "detail": "Kampanyaya dahil istasyonlarda 400 TL ve üzeri her ödemenin %20'si MaxiPuan olarak döner, toplam en fazla 500 TL. Katılım: Maximum Mobil ya da İşCep › Kampanyalar › Katıl. MaxiPuan 28 Şubat 2027'ye kadar kullanılmalı.",
+      "who": "TROY logolu aidatlı bireysel kredi kartı ve TROY logolu Bankamatik kartı sahipleri",
+      "until": "2027-01-04",
+      "source": "Maximum kampanya sayfası",
+      "url": "https://www.maximum.com.tr/kampanyalar/elektrikli-sarj-istasyonlari-harcamalariniza-maxipuan-kampanyasi"
+    },
+    {
+      "id": "ziraat-katilim-ocak-2027",
+      "operator": "Ziraat Katılım",
+      "title": "Şarj ödemesine %20, 750 TL'ye varan Bankkart Lira",
+      "detail": "Şarj istasyonlarındaki her ödemenin %20'si Bankkart Lira olarak döner, toplam en fazla 750 TL. Ödemeden önce Ziraat Katılım Mobil, internet şubesi ya da web sitesinden katılım gerekir.",
+      "who": "Ziraat Katılım bireysel Bankkart kredi kartı sahipleri",
+      "until": "2027-01-07",
+      "source": "Ziraat Katılım kampanya sayfası",
+      "url": "https://www.ziraatkatilim.com.tr/kart-kampanyalari/elektrikli-arac-sarj-istasyonlarinda-750-tl-bankkart-lira-5"
+    },
+    {
+      "id": "ziraat-jest-ocak-2027",
+      "operator": "Ziraat Bankası",
+      "title": "Şarj ödemesine %20, 750 TL'ye varan Jest Lira",
+      "detail": "Anlaşmalı şarj istasyonlarında Bankkart POS'undan yapılan her ödemenin %20'si Jest Lira olarak döner, toplam en fazla 750 TL. Ödemeden önce Bankkart Mobil ya da bankkart.com.tr'den katılım gerekir.",
+      "who": "Bankkart Jest, Prestij ve Genç kredi kartı sahipleri (Başak, Ticari, Business ve Jest Ücretsiz hariç)",
+      "until": "2027-01-31",
+      "source": "Bankkart kampanya sayfası",
+      "url": "https://www.bankkart.com.tr/kampanyalar/akaryakit/elektrikli-sarj-istasyonlarinda-750-tl-jest-lira"
+    },
+    {
+      "id": "kuveyt-turk-ocak-2027",
+      "operator": "Kuveyt Türk",
+      "title": "Şarj harcamasına %10, 750 TL'ye varan indirim",
+      "detail": "Şarj istasyonlarındaki 300 TL ve üzeri harcamalarda %10 indirim, toplam en fazla 750 TL. Katılım 50.000 müşteriyle sınırlı; başka kampanyayla birleşmez.",
+      "who": "Kuveyt Türk bireysel kredi kartı sahipleri (Sağlam Kart ve Miles & Smiles dahil)",
+      "until": "2027-01-31",
+      "source": "Kuveyt Türk Sağlam Kart kampanya sayfası",
+      "url": "https://saglamkart.kuveytturk.com.tr/kampanyalar/elektrikli-arac-sarjiniza-ozel-1000-tlye-varan-indirim-3130"
+    },
+    {
+      "id": "paraf-ocak-2027",
+      "operator": "Halkbank Paraf",
+      "title": "Şarj harcamasına 450 TL'ye varan ParafPara",
+      "detail": "Yurt içindeki şarj istasyonlarında tek seferde 450 TL ve üzeri harcamaya 75 TL, toplam en fazla 450 TL ParafPara. Harcamadan önce Paraf Mobil ya da Halkbank Mobil'de Hemen Katıl'a basılmalı.",
+      "who": "Paraf kart sahipleri",
+      "until": "2027-01-31",
+      "source": "Paraf kampanya sayfası",
+      "url": "https://www.paraf.com.tr/tr/kampanyalar/akaryakit/elektrikli-arac-sarj-istasyonu-harcamalariniza-450-tl-parafpara111.html"
+    },
+    {
+      "id": "ovolt-bonus-ocak-2027",
+      "operator": "Ovolt",
+      "title": "Garanti BBVA kartına 750 TL'ye varan bonus",
+      "detail": "Ovolt'ta 350 TL ve üzeri harcamaya 75 TL bonus; günde bir kez, toplam en fazla 750 TL. İlk harcamadan önce BonusFlaş'ta Hemen Katıl'a basılmalı.",
+      "who": "Garanti BBVA Bonus, Money Bonus, Bonus Genç ve Paracard sahipleri (Altın Bonus ve Bonus Flexi hariç)",
+      "until": "2027-01-31",
+      "source": "Bonus kampanya sayfası",
+      "url": "https://www.bonus.com.tr/kampanyalar/ovolt-akaryakit-bonus-kampanyalari"
+    },
+    {
+      "id": "shell-garanti-ocak-2027",
+      "operator": "Shell Recharge",
+      "title": "Garanti BBVA kredi kartına %50 bonus",
+      "detail": "Shell Recharge uygulamasından tek seferde 600 TL ve üzeri şarjda %50 bonus; günde bir kez, toplam en fazla 500 TL. Uygulamaya kayıt gerekir.",
+      "who": "Garanti BBVA kredi kartı sahipleri",
+      "until": "2027-01-31",
+      "source": "Shell kampanya sayfası",
+      "url": "https://www.shell.com.tr/suruculer/shellden-avantajli-kampanyalar/shell-recharge-kullanicilarina-ozel-garanti-bbva-kredi-kartlari-ile-yaptiklari-sarjlamalarda-50-bonus-firsati.html"
+    },
+    {
+      "id": "wat-tokenflex-2027",
+      "operator": "WAT Mobilite",
+      "title": "TokenFlex kullanıcılarına %5 indirim",
+      "detail": "TokenFlex uygulamasından alınan kod WAT Mobilite Şarj uygulamasına girilir; her şarjda %5 indirim. Ödeme kredi ya da banka kartıyla yapılmalı.",
+      "who": "TokenFlex üyeleri",
+      "until": "2027-01-31",
+      "source": "WAT Mobilite kampanyalar sayfası",
+      "url": "https://www.watmobilite.com/kampanyalar/tokenflex-kullanicilarina-ozel-indirim"
+    },
+    {
+      "id": "solarsarj-mastercard-ticari",
+      "operator": "Solarşarj",
+      "title": "Mastercard ticari kartlara %10 indirim",
+      "detail": "Mastercard'ın kampanya sayfasından alınan kod Solarşarj üyeliğine tanımlanır; uygun şarjlarda %10 indirim otomatik uygulanır.",
+      "who": "Mastercard ticari kart sahipleri",
+      "until": "2027-01-31",
       "source": "VakıfBank kampanya sayfası",
-      "url": "https://www.vakifkart.com.tr/kampanyalar/elektrikli-sarj-istasyonlarindan-harcamalariniza-20-indirim-41255"
+      "url": "https://www.vakifkart.com.tr/kampanyalar/mastercard-ticari-kart-ile-solarsarj-sarj-istasyonlarinda-10-indirim-41220"
     },
     {
-      "id": "qnb-parapuan-aralik-2026",
-      "operator": "QNB",
-      "title": "Şarj harcamasına 500 TL'ye varan ParaPuan",
-      "detail": "Elektrikli araç şarj istasyonlarındaki 750 TL ve üzeri her harcamaya 50 TL ParaPuan, toplam en fazla 500 TL. Katılım: QNB Mobil › Kampanyalar ya da SARJ yazıp 2273'e SMS. Aynı gün aynı iş yerinde yalnız ilk işlem sayılır. ParaPuan 31 Ocak 2027'ye kadar kullanılmalı.",
-      "who": "QNB bireysel kredi kartı sahipleri (Miles&Smiles ve ticari kartlar hariç)",
-      "until": "2026-12-31",
-      "source": "QNB kampanya sayfası",
-      "url": "https://www.qnbcard.com.tr/kampanyalar/elektrikli-arac-sarj-istasyonlarinda-500-tlye-varan-parapuan-kazanin-43761"
+      "id": "voltrun-sigortam-net",
+      "operator": "Voltrun",
+      "title": "Sigortam.net'ten poliçe alanlara 6 ay %10",
+      "detail": "Kasko, trafik, yeşil kart ya da İMM poliçesi alırken verilen kod Voltrun uygulamasında İndirimlerim & Kuponlarım'a girilir; 180 gün boyunca AC ve DC şarjlarda %10 indirim. Poliçe alımı ve kod tanımlama 31 Aralık 2027'ye kadar.",
+      "who": "Sigortam.net'ten poliçe alanlar",
+      "until": "2027-12-31",
+      "source": "Sigortam.net kampanya sayfası",
+      "url": "https://www.sigortam.net/voltrundan-sigortam-net-musterilerine-indirim"
     },
     {
-      "id": "zes-vodafone-red-2026",
-      "operator": "ZES",
-      "title": "Vodafone Red'lilere %15 indirim",
-      "detail": "Vodafone Happy uygulamasından alınan kodla ZES'in halka açık AC, DC ve HPC soketlerinde %15 indirim.",
-      "who": "Vodafone Red (Red Premium, Red Elite) müşterileri",
+      "id": "wat-kocailem",
+      "operator": "WAT Mobilite",
+      "title": "KoçAilem üyelerine %12 indirim",
+      "detail": "KoçAilem uygulamasından her ay alınan kod WAT Mobilite Şarj uygulamasına girilir; o ay boyunca AC ve DC şarjlarda %12 indirim. Ödeme kredi ya da banka kartıyla yapılmalı; roaming istasyonları ve kurumsal hesaplar hariç.",
+      "who": "KoçAilem üyeleri",
       "until": null,
-      "source": "Vodafone kampanya sayfası",
-      "url": "https://www.vodafone.com.tr/kampanyalar/zes-indirim-firsati"
+      "source": "WAT Mobilite kampanyalar sayfası",
+      "url": "https://www.watmobilite.com/kampanyalar/kocailem-kullanicilarina-ozel-indirim"
     },
     {
-      "id": "zes-tav-2026",
-      "operator": "ZES",
-      "title": "TAV Passport üyelerine %15 indirim",
-      "detail": "TAV Passport'un ilettiği kod ZES uygulamasında Profil › Kampanyalar'a girilir; ayda bir şarjda %15 indirim. Solarşarj istasyonları ve kurumsal hesaplar hariç.",
-      "who": "TAV Passport üyeleri (bireysel ZES hesabı)",
-      "until": "2026-12-31",
-      "source": "ZES kampanya sayfası",
-      "url": "https://zes.net/tr/kampanyalar/tavkampanyasi"
-    },
-    {
-      "id": "esarj-allianz-2026",
-      "operator": "Eşarj",
-      "title": "Allianz kaskolulara %10 Eşarj Puan",
-      "detail": "Tek seferde 400 TL ve üzeri her şarjın %10'u Eşarj Puan olarak geri yüklenir. Kod her ay Allianz'dan yeniden alınır; dönem boyunca en fazla 500 Eşarj Puan. Yalnız Eşarj istasyonlarında.",
-      "who": "Allianz elektrikli araç kasko poliçesi sahipleri",
-      "until": "2026-12-31",
-      "source": "Allianz Türkiye kampanya sayfası",
-      "url": "https://www.allianz.com.tr/tr_TR/faaliyetlerimiz/kampanyalar/elektrikli-arac-sarj-kampanyasi.html"
+      "id": "otopriz-favori",
+      "operator": "Otopriz",
+      "title": "Seçtiğin 2 DC istasyonda %10 indirim",
+      "detail": "Otopriz uygulamasında Profil › Kampanyalar › Favori İstasyon'dan 2 DC istasyon seçilir; oralardaki her şarjda %10 indirim otomatik uygulanır. AC hariç; haritadaki kalp simgesi kampanya için geçerli değil.",
+      "who": "Otopriz kullanıcıları",
+      "until": null,
+      "source": "Otopriz kampanya sayfası",
+      "url": "https://otopriz.com.tr/kampanyalar/favori-istasyon-kampanyasi/kampanya-detaylari"
     },
     {
       "id": "otopriz-ay-sonu",
@@ -64,45 +144,14 @@
       "url": "https://otopriz.com.tr/kampanyalar/otopriz-gunu-kampanyasi/kampanya-detaylari"
     },
     {
-      "id": "wat-sali",
-      "operator": "WAT Mobilite",
-      "title": "Salı günleri %10 indirim",
-      "detail": "\"Salı Mode ON\": kampanya dönemindeki salı günleri tüm AC ve DC tarifelerde %10 indirim. Yalnız uygulamaya kayıtlı bireysel kullanıcılar ve kredi kartıyla ödenen şarjlar; kurumsal/filo hesapları ve roaming istasyonları hariç.",
-      "who": "WAT Mobilite kullanıcıları",
-      "until": "2026-12-29",
-      "weekday": 2,
-      "source": "WAT Mobilite kampanyalar sayfası",
-      "url": "https://www.watmobilite.com/kampanyalar/watla-avantaji-katla-sali-mode-on"
-    },
-    {
-      "id": "wat-ford",
-      "operator": "WAT Mobilite",
-      "title": "Ford sahiplerine %4 indirim",
-      "detail": "Ford elektrikli araç kullanıcılarına AC ve DC tarifelerin tamamında %4 indirim. Roaming istasyonları, filo ve kurumsal müşteriler hariç.",
-      "who": "Ford elektrikli araç sahipleri",
-      "until": "2026-12-31",
-      "source": "WAT Mobilite kampanyalar sayfası",
-      "url": "https://www.watmobilite.com/kampanyalar/ford-kullanicilarina-ozel-4-indirim"
-    },
-    {
-      "id": "voltrun-sigortam-net",
-      "operator": "Voltrun",
-      "title": "Sigortam.net'ten poliçe alanlara 6 ay %10",
-      "detail": "Sigortam.net'ten kasko, trafik, yeşil kart ya da İMM poliçesi alanlara verilen tek kullanımlık kod, Voltrun uygulamasında İndirimlerim & Kuponlarım'a girilir; 180 gün boyunca Voltrun'un AC ve DC şarjlarında %10 indirim. Poliçe alımı ve kod tanımlama 31 Aralık 2026'ya kadar.",
-      "who": "Sigortam.net'ten poliçe alanlar",
-      "until": "2026-12-31",
-      "source": "Sigortam.net kampanya sayfası",
-      "url": "https://www.sigortam.net/voltrundan-sigortam-net-musterilerine-indirim"
-    },
-    {
-      "id": "tesla-pasaport-2026",
-      "operator": "Tesla",
-      "title": "2026 Ücretsiz Supercharge Yarışması",
-      "detail": "Tesla uygulamasında 2026 Pasaport bölümünü 1 Ocak 2027'den önce en az bir kez açanlar katılır; öne çıkan dokuz kullanıcı araç sahipliği boyunca ücretsiz Supercharge kazanır.",
-      "who": "Tesla sahipleri",
-      "until": "2026-12-31",
-      "source": "Tesla Türkiye destek sayfası",
-      "url": "https://www.tesla.com/tr_tr/support/tesla-app/charging-badges/contest"
+      "id": "paraf-dogal",
+      "operator": "Halkbank Paraf",
+      "title": "Paraf Doğal ile şarjda %10 indirim",
+      "detail": "Yurt içi şarj harcamalarında %10 indirim, ayda en fazla 300 TL. Harcamadan önce SARJ yazıp 3404'e ücretsiz SMS gönderilir.",
+      "who": "Paraf Doğal kredi kartı sahipleri",
+      "until": null,
+      "source": "Paraf kart özellikleri sayfası",
+      "url": "https://www.paraf.com.tr/tr/parafi-taniyin/elektrikli-arac-sarj-istasyonu-indirimi.html"
     }
   ]
 }
