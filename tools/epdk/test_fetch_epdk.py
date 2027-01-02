@@ -118,6 +118,34 @@ class Tests(unittest.TestCase):
             for k in ("id", "name", "operator", "kw", "sockets", "connectors", "lat", "lon"):
                 self.assertIn(k, body["stations"][0])
 
+    def test_ac_only_file(self):
+        ac = {"soketTuru": "Type 2", "soketTipi": "AC", "soketGucu": "22"}
+        recs = [
+            rec("DC1"),
+            rec("AC1", sockets=[ac, dict(ac, soketGucu="7,4")]),
+            rec("AC2", sockets=[ac], hizmet="Özel"),
+            rec("AC3", sockets=[dict(ac, soketGucu=None)]),
+            rec("BOZUK", sockets=[ac, {"soketTuru": "CCS2", "soketTipi": "DC", "soketGucu": None}]),
+            rec("BOS", sockets=[]),
+        ]
+        dc, _ = f.build(feed(recs), "2027-01-02")
+        self.assertEqual(["epdk-DC1"], [s["id"] for s in dc])
+        out = f.build_ac(feed(recs), "2027-01-02", {s["id"] for s in dc})
+        self.assertEqual(["epdk-AC1", "epdk-AC3"], [s["id"] for s in out])
+        self.assertEqual((2, 22), (out[0]["ac"], out[0]["acKw"]))
+        self.assertNotIn("acKw", out[1])
+        self.assertNotIn("sockets", out[0])
+        self.assertNotIn("Ahmet", json.dumps(out, ensure_ascii=False))
+
+    def test_ac_drop_keeps_previous(self):
+        now = dt.datetime(2027, 1, 2, tzinfo=dt.timezone.utc)
+        one = lambda i: {"id": f"epdk-{i}", "ac": 1}
+        with tempfile.TemporaryDirectory() as d:
+            self.assertTrue(f.write_ac([one(i) for i in range(10)], Path(d), now))
+            self.assertFalse(f.write_ac([one(i) for i in range(10)], Path(d), now))
+            self.assertFalse(f.write_ac([one(0)], Path(d), now))
+            self.assertEqual(10, json.loads((Path(d) / f.AC_FILE).read_text(encoding="utf-8"))["count"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

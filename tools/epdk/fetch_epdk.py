@@ -31,6 +31,7 @@ USER_AGENT = "EVRota-data/1.0 (+https://github.com/feritstar/rota2go-veri)"
 ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / "data" / "epdk"
 STATIONS_FILE = "stations_dc.json"
+AC_FILE = "stations_ac.json"   # yalniz AC soketi olan istasyonlar; ayri dosya: eski surumler DC dosyasini okumaya devam eder
 META_FILE = "meta.json"
 
 MIN_DC_STATIONS = 3000        # bugun ~8 bin DC istasyon var; cok altinda ise yanit bozuktur
@@ -119,7 +120,8 @@ def flags(name: str) -> tuple[bool, bool]:
     return rest, hotel
 
 
-def station(rec: dict, retrieved: str) -> dict | None:
+def station(rec: dict, retrieved: str, ac_only: bool = False) -> dict | None:
+    """DC istasyonu; ac_only ise yalniz AC soketi olan istasyon (digerleri None)."""
     code = clean(rec.get("sarjIstasyonuNo"))
     lat, lon = num(rec.get("enlem")), num(rec.get("boylam"))
     if not code or lat is None or lon is None:
@@ -136,11 +138,27 @@ def station(rec: dict, retrieved: str) -> dict | None:
             dc.append((std, kw))
         elif kind == "AC":
             ac.append(kw)
-    if not dc:
+    if bool(dc) == ac_only or (ac_only and not ac):
         return None
+    if ac_only and any(isinstance(s, dict) and socket_kind(s)[0] == "DC" for s in rec.get("soketler") or []):
+        return None  # gucu eksik/hatali DC kaydi: AC diye gosterme
     name = clean(rec.get("sarjIstasyonuAdi"))
     brand = clean(rec.get("marka")) or clean(rec.get("sarjAgiIsletmecisiUnvan")) or "?"
     rest, hotel = flags(name)
+    ack = [k for k in ac if k is not None and 0 < k <= 50]
+    if ac_only:
+        # Uygulama "ac"/"acKw" alanlarini okur; "sockets" yazilmaz (o alan DC soket sayisidir)
+        out = {
+            "id": "epdk-" + code, "name": name or f"{brand} şarj noktası", "operator": brand,
+            "ac": len(ac), "lat": round(lat, 6), "lon": round(lon, 6),
+        }
+        if ack:
+            out["acKw"] = round(max(ack), 1)
+        if rest:
+            out["restArea"] = True
+        if hotel:
+            out["hotel"] = True
+        return out
     out = {
         "id": "epdk-" + code,
         "name": name or f"{brand} şarj noktası",
@@ -159,7 +177,6 @@ def station(rec: dict, retrieved: str) -> dict | None:
         out["dcKws"] = kws
     if ac:
         out["ac"] = len(ac)
-        ack = [k for k in ac if k is not None and 0 < k <= 50]
         if ack:
             out["acKw"] = round(max(ack))
     if rest:
@@ -169,17 +186,56 @@ def station(rec: dict, retrieved: str) -> dict | None:
     return out
 
 
-def build(feed, retrieved: str) -> tuple[list[dict], dict]:
-    recs = records_of(feed)
-    public = [r for r in recs if isinstance(r, dict) and is_public(r)]
-    stations = [s for s in (station(r, retrieved) for r in public) if s]
-    # ayni istasyon no iki kez gelirse ilkini tut
+def unique(stations: list[dict]) -> list[dict]:
+    """Ayni istasyon no iki kez gelirse ilkini tutar."""
     seen, uniq = set(), []
     for s in sorted(stations, key=lambda x: x["id"]):
         if s["id"] not in seen:
             seen.add(s["id"])
             uniq.append(s)
+    return uniq
+
+
+def public_records(feed) -> tuple[list, list[dict]]:
+    recs = records_of(feed)
+    return recs, [r for r in recs if isinstance(r, dict) and is_public(r)]
+
+
+def build(feed, retrieved: str) -> tuple[list[dict], dict]:
+    recs, public = public_records(feed)
+    uniq = unique([s for s in (station(r, retrieved) for r in public) if s])
     return uniq, {"records": len(recs), "public": len(public), "dc": len(uniq)}
+
+
+def build_ac(feed, retrieved: str, dc_ids: set[str]) -> list[dict]:
+    """Yalniz AC soketi olan halka acik istasyonlar; DC listesindeki numaralar tekrar yazilmaz."""
+    _, public = public_records(feed)
+    return [s for s in unique([s for s in (station(r, retrieved, ac_only=True) for r in public) if s]) if s["id"] not in dc_ids]
+
+
+def write_ac(stations: list[dict], out_dir: Path, now: dt.datetime) -> bool:
+    """AC dosyasini degisiklik varsa yazar. Ani dususte (yarim yanit) eski dosya korunur."""
+    f = out_dir / AC_FILE
+    if f.exists():
+        prev = json.loads(f.read_text(encoding="utf-8")).get("stations", [])
+        if prev == stations:
+            return False
+        if len(stations) < len(prev) * MIN_SHARE_OF_PREVIOUS:
+            print(f"UYARI: AC istasyon {len(prev)} -> {len(stations)}; ani düşüş, AC dosyasına dokunulmadı.", file=sys.stderr)
+            return False
+    out_dir.mkdir(parents=True, exist_ok=True)
+    body = {
+        "schema": 1,
+        "source": "EPDK Serbest Erişim Platformu (" + URL + ")",
+        "note": "Halka açık, yalnız AC (Type 2) soketi olan istasyonlar. ac = soket sayısı, acKw = en yüksek AC gücü.",
+        "generatedAt": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "count": len(stations),
+        "stations": stations,
+    }
+    tmp = f.with_suffix(".tmp")
+    tmp.write_text(json.dumps(body, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    tmp.replace(f)
+    return True
 
 
 def write_outputs(stations: list[dict], stats: dict, out_dir: Path, now: dt.datetime) -> bool:
@@ -249,6 +305,8 @@ def main(argv=None) -> int:
         print(f"Yazıldı: {sf} ({len(stations)} istasyon)")
     else:
         print("Veri değişmedi; dosyalara dokunulmadı.")
+    ac = build_ac(feed, now.strftime("%Y-%m-%d"), {s["id"] for s in stations})
+    print(f"AC: {len(ac)} istasyon, {'yazıldı' if write_ac(ac, a.out_dir, now) else 'değişmedi'}")
     return 0
 
 
